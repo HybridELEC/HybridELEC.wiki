@@ -72,7 +72,7 @@ data              b7400000(   2.86G) 11ac00000(   4.42G)     4
 ````
 As you can see there's many partitions on the emmc, we have many possible partition layouts we could use, if we want to migrate our **ext::system** and **ext::storage** partitions to emmc:
 (**You can only do one of the following method, don't do multiple methods together**)
-1. If you don't want to touch the emmc partition table, we can leave the partition layout as-is, and use existing partitions for **int::system** and **int::storage**. In this case we can migrate **ext::system** to internal emmc partition **system**, and **ext::storage** and **ext::roms** to internal emmc partition **storage**  
+1. If you don't want to touch the emmc partition table, we can leave the partition layout as-is, and use existing partitions for **int::system** and **int::storage**. In this case we can migrate **ext::system** to internal emmc partition **system**, and **ext::storage** and **ext::roms** to internal emmc partition **data**  
 You can only do this if the size of **int::system** partition is greater than **size::system**
 2. If you want triple boot with Android and **data** is an ext4 partition, we can shrink the **data** partition, use it as **int::storage**, and create a new partition after it to be used as **int::system**
     1. Fix problems on the **data** partition first: 
@@ -109,7 +109,7 @@ You can only do this if the size of **int::system** partition is greater than **
         ````
     4. If you've created **int::roms**, format it
         ````
-        mkfs.ext4 -m 0 /dev/roms_name
+        mkfs.ext4 -m 0 -L EEROMS /dev/roms_name
         ````
 ### Deployment
 Create a temporary folder for the **int::system** partition, and mount it
