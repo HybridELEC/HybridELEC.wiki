@@ -50,3 +50,20 @@ Different from CoreELEC/EmuELEC, where /storage will only be bind-mounted in int
 | BK. mtpoint  | /var/media/EEROMS        | /var/media/EEROMS        |
 
 The EEROMS partitions will be mounted to /var/media/EEROMS instead if you have other roms drives.
+
+## Summary
+The image of HybridELEC has a different layout from both CE and EE. Inside of it is a MSDOS partition table with two partitions (mountpoint is in bracket):
+- **HYBRIDELEC** (=>**/flash**): 2G fat32 partition that contains kernel and system images, the files/folders with * mark does not exist and should be created by user
+    - **ce_kernel.img** kernel for modified CoreELEC, abootimg V0
+    - **ee_kernel.img** kernel for modified EmuELEC, abootimg V0
+    - **ce_SYSTEM** (=>**/**) squashfs system image for modified CoreELEC, lzo level 9
+    - **ee_SYSTEM** (=>**/**) squashfs system image for modified EmuELEC, lzo level 9
+    - **ce_dtb.img*** dtb for modified CoreELEC
+    - **ee_dtb.img*** dtb for modified EmuELEC
+    - **ce_device_trees** this contains all device trees for CE
+    - **ee_device_trees** this contains all device trees for EE
+ - **STORAGE** (=>**/data**): <=2G (with dedicated ROMS partition) or auto-filling ext4 partition that contains userdata
+    - **coreelec** (=>**/storage**), a folder that contains userdata of modified CoreELEC
+    - **emuelec** (=>**/storage**), a folder that contains userdata of modified EmuELEC  
+    */data is available in user space, thus making modification of the other OS you're not currently booting more easily. You can rm -rf /data/emuelec from CoreELEC side to easily factory-reset EmuELEC, and vice-versa*
+ - **EEROMS** (=>**/storage/roms**, EE only): auto-filling fat32 or user-defined partition that contains roms, only created if drive >4G ~~can be omitted~~
